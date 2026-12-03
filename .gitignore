@@ -34,6 +34,10 @@ yarn-error.log*
 .env*
 !.env.example
 
+# build do Worker (gerado no deploy)
+.open-next
+.wrangler
+
 # vercel
 .vercel
 

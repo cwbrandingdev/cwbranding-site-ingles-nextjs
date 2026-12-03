@@ -12,7 +12,6 @@ const SERVICE_SLUG_REDIRECTS: [string, string][] = [
 ];
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["firebase-admin"],
   images: {
     unoptimized: true,
   },

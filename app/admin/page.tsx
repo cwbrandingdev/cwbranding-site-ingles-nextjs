@@ -2,12 +2,10 @@
 // reescrito para cá pelo proxy.ts; /admin direto responde 404.
 import type { Metadata } from "next";
 import { verifyAdminSession } from "@/lib/admin-session";
-import { adminDb } from "@/lib/firebase-admin";
+import { adminDb } from "@/lib/firestore-rest";
 import { getAllPosts } from "@/lib/posts";
-import { AdminPanel } from "./AdminPanel";
-import { AdminTabs } from "./AdminTabs";
-import { BlogManager } from "./BlogManager";
-import { LoginForm } from "./LoginForm";
+import { getFirebaseWebConfig } from "@/lib/firebase-web-config";
+import { AdminAuthedClient, AdminLoginClient } from "./AdminClient";
 import { MAX_ROWS, toSubmission, type Submission } from "./submissions";
 
 export const metadata: Metadata = {
@@ -28,14 +26,17 @@ async function getSubmissions(): Promise<Submission[]> {
 
 export default async function AdminPage() {
   const session = await verifyAdminSession();
-  if (!session) return <LoginForm />;
+  const firebase = getFirebaseWebConfig();
+  if (!session) return <AdminLoginClient firebase={firebase} />;
 
   const [submissions, posts] = await Promise.all([getSubmissions(), getAllPosts()]);
 
   return (
-    <AdminTabs
-      leads={<AdminPanel email={session.email} initial={submissions} />}
-      blog={<BlogManager posts={posts} />}
+    <AdminAuthedClient
+      firebase={firebase}
+      email={session.email}
+      submissions={submissions}
+      posts={posts}
     />
   );
 }

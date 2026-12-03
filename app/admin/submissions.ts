@@ -18,16 +18,22 @@ export type Submission = {
 
 type DocLike = {
   id: string;
-  data(): Record<string, unknown> & { createdAt?: { toDate(): Date } | null };
+  data(): { [key: string]: unknown } | undefined;
 };
 
 const str = (v: unknown) => (typeof v === "string" ? v : "");
 
+function createdAtIso(value: unknown) {
+  return value && typeof value === "object" && "toDate" in value
+    ? (value as { toDate(): Date }).toDate().toISOString()
+    : null;
+}
+
 export function toSubmission(doc: DocLike): Submission {
-  const d = doc.data();
+  const d = doc.data() ?? {};
   return {
     id: doc.id,
-    createdAt: d.createdAt?.toDate().toISOString() ?? null,
+    createdAt: createdAtIso(d.createdAt),
     name: str(d.name),
     phone: str(d.phone),
     email: str(d.email),
