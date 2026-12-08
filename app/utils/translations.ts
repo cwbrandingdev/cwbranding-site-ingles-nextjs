@@ -164,7 +164,7 @@ export const translations = {
       {
         question: "Como contratar a CWBranding?",
         answer:
-          "Fale pelo WhatsApp +55 (41) 99625-0984 ou pelo e-mail contato@cwbranding.com.br. Combinamos um diagnóstico da marca e indicamos o plano ou o serviço mais adequado.",
+          "Fale pelo WhatsApp +1 (647) 234-3715 ou pelo e-mail contato@cwbranding.com.br. Combinamos um diagnóstico da marca e indicamos o plano ou o serviço mais adequado.",
       },
       {
         question: "A agência atende fora de Curitiba?",

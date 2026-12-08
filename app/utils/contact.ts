@@ -1,6 +1,6 @@
 export const contact = {
-  phone: "+5541996250984",
-  phoneDisplay: "+55 (41) 99625-0984",
+  phone: "+16472343715",
+  phoneDisplay: "+1 (647) 234-3715",
   email: "contato@cwbranding.com.br",
   instagram: "https://www.instagram.com/agenciacwbranding/",
   linkedin: "https://www.linkedin.com/company/ag%C3%AAncia-cwbranding",
